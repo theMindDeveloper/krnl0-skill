@@ -1,0 +1,6 @@
+interface:
+  display_name: "KRNL0"
+  short_description: "Plan your day, week and projects in the KRNL0 planner"
+  default_prompt: "Plan my day in KRNL0 around this project."
+policy:
+  allow_implicit_invocation: true

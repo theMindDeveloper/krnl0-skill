@@ -1,0 +1,14 @@
+{
+  "name": "krnl0",
+  "owner": { "name": "theMindDeveloper", "url": "https://github.com/theMindDeveloper" },
+  "description": "The official KRNL0 skill: plan your day, week and projects in KRNL0 from your AI agent.",
+  "plugins": [
+    {
+      "name": "krnl0",
+      "source": "./",
+      "description": "Plan your day, week and projects in KRNL0 from your AI coding agent, through KRNL0's krnl command line.",
+      "category": "productivity",
+      "homepage": "https://krnl0.com"
+    }
+  ]
+}
