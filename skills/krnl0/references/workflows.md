@@ -101,3 +101,4 @@ Just do these, then confirm in one line:
 | "Mark the login fix done" | `krnl task list --json` → `krnl task toggle <ref>` |
 | "I have class Mon and Wed 10–11:30" | `krnl routine add "Class" --days mon,wed --at 10:00 --for 90` |
 | "Where is that plan?" | `krnl show "<plan name>"` |
+| "Connect my Google Calendar" | `krnl cal link google`: Google's sign-in opens and the person signs in and clicks Allow themselves. Its events then show in KRNL0 but are never passed to you. |

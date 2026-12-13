@@ -46,6 +46,8 @@ krnl cal show [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--json]   # plans, events, 
 krnl cal search <words> [--json] · cal view <day|week|month|year> [--date D]
 krnl routine add "<name>" (--days mon,wed | --on YYYY-MM-DD) --at HH:MM --for <min>
 krnl routine list [--json] · routine skip|unskip|move|end|restart|remind|delete <ref> ...
+krnl cal link google                  # connect Google Calendar: opens Google's sign-in; the person signs in and clicks Allow (no setup needed)
+krnl cal link ics <address> [--name "Work"] · cal links [--json]
 ```
 
 Events from the person's Google calendars are never shown to AI tools: `krnl` leaves them out entirely and adds a note. They are only in KRNL0's Calendar window, so when that note appears, ask the person what times they already have taken.
