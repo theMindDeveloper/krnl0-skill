@@ -1,6 +1,6 @@
 # Workflows
 
-Each workflow is: read → propose → (yes) → change → confirm. Keep the proposal short: a list of time, length and name. Before any of them, connect (SKILL.md §1) and check today's date with `date`.
+Each workflow is: read → propose → (yes) → change → confirm. Keep the proposal short: a list of time, length and name. Before any of them, connect (SKILL.md §1) and check today's date with `date`. `krnl` below means the path from SKILL.md §1 (for example `~/.krnl0/bin/krnl`).
 
 ## Plan my day around this project
 

@@ -16,8 +16,8 @@ Everything goes through KRNL0's own `krnl` command line, so your changes appear 
 ## What you need
 
 - **KRNL0** 0.21 or newer, for Windows, macOS and Linux, from [krnl0.com](https://krnl0.com). Older versions work for plans, to-dos, calendar and habits; weekly analytics, health and the study coach need 0.21.
-- **A terminal AI agent** that reads [Agent Skills](https://agentskills.io): Claude Code, Codex, Gemini CLI or similar. It has to run in a terminal, because it runs inside KRNL0's Terminal window.
-- **Run the agent from KRNL0's Terminal window.** KRNL0 only lets AI tools reach it from a terminal it started itself. Your board stays private to the app unless you choose to bring an agent in. See [Using it](#using-it).
+- **An AI agent that runs shell commands** and reads [Agent Skills](https://agentskills.io): Claude Code, Codex, Gemini CLI or similar.
+- **Settings › AI tools on** in KRNL0. It is on by default. No Node install is needed: KRNL0 brings its own `krnl`.
 
 ## Install
 
@@ -64,30 +64,34 @@ Copy the `skills/krnl0` folder into your agent's skills folder:
 
 ## Using it
 
-1. Open KRNL0 and show its **Terminal** window.
-2. Go to your project: `cd "path/to/your/project"`
-3. Start your agent there:
+1. Open KRNL0. Leave it running while you work.
+2. Start your agent in your project, the way you always do.
+3. Ask: "Plan my day around this project."
 
-   | Agent | Command |
-   |---|---|
-   | Claude Code on Windows | `Remove-Item Function:\claude; claude` |
-   | Claude Code on macOS or Linux | `KRNL0_CLAUDE_HOME= claude` |
-   | Codex on Windows | `$env:KRNL0_ASSISTANT='1'; codex` |
-   | Codex on macOS or Linux | `KRNL0_ASSISTANT=1 codex` |
-   | Gemini CLI or another agent | the same as Codex, with your agent's command |
+The agent connects through the `krnl` that KRNL0 keeps at `~/.krnl0/bin` (`krnl.cmd` on Windows), but only while KRNL0 is open and **Settings › AI tools** is on. It always shows you a plan before it adds several things, and asks before it changes anything you placed yourself.
 
-   The Claude Code lines look odd because KRNL0's Terminal normally starts `claude` as KRNL0's own built-in assistant. These start it in your project folder instead. `KRNL0_ASSISTANT=1` tells KRNL0 an AI is asking, so it applies its privacy rules (Claude Code says so by itself).
-4. Ask: "Plan my day around this project."
+If KRNL0 is closed, or AI tools is off, the agent tells you so. It doesn't try to get around it.
 
-The agent always shows you a plan before it adds several things, and asks before it changes anything you placed yourself.
+### Prefer AI tools off?
 
-If you start the agent somewhere else, the skill notices and tells you how to move it into KRNL0's Terminal. It doesn't try to get around that.
+Turn off Settings › AI tools, and KRNL0 lets an agent in only from its own **Terminal** window. Show that window, `cd` to your project and start the agent there:
+
+| Agent | Command |
+|---|---|
+| Claude Code on Windows | `Remove-Item Function:\claude; claude` |
+| Claude Code on macOS or Linux | `KRNL0_CLAUDE_HOME= claude` |
+| Codex on Windows | `$env:KRNL0_ASSISTANT='1'; codex` |
+| Codex on macOS or Linux | `KRNL0_ASSISTANT=1 codex` |
+| Gemini CLI or another agent | the same as Codex, with your agent's command |
+
+The Claude Code lines look odd because KRNL0's Terminal normally starts `claude` as KRNL0's own built-in assistant; these start it in your project folder instead. `KRNL0_ASSISTANT=1` tells KRNL0 an AI is asking, so it applies its privacy rules. Claude Code says so by itself.
 
 ## Privacy
 
 - The agent reads only what `krnl` gives it. Events from your Google calendars are never passed to AI tools: the agent doesn't see them at all, so it asks you which hours you already have taken.
 - Health and study-coach data (heart rate, sleep, session load) is read only after you say yes, once, in KRNL0. You can take it back any time in KRNL0. Your agent can't say yes for you, and it never deletes health data.
 - What the agent reads is sent to the AI provider you use with that agent, like anything else in the conversation.
+- With AI tools on, any program running as you on this computer can use KRNL0 while it is open. KRNL0 gives out a new key every time it starts, and turning the switch off locks tools out again.
 
 ## What's inside
 
@@ -97,7 +101,7 @@ skills/krnl0/
   references/commands.md        the krnl command map
   references/workflows.md       plan a day, a to-do list, a project, a weekly review
   references/health-and-coach.md  consent and how to talk about health data
-  references/connecting.md      getting the agent into KRNL0's Terminal
+  references/connecting.md      how the agent connects, and the Terminal fallback
   references/setup-google-health.md  connecting a Fitbit through Google Health
   scripts/check.mjs             one-line connection check
   agents/openai.yaml            Codex display info

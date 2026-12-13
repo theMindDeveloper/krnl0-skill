@@ -1,6 +1,6 @@
 # krnl command map
 
-The CLI is the source of truth: `krnl help`, `krnl help <group>`, `krnl help <group> <sub>`. This page is a map of what exists, so you know where to look. Every read takes `--json`. Refs are a full id, a unique id prefix (4+ characters) or an exact name.
+`krnl` here means the path from SKILL.md §1 (`~/.krnl0/bin/krnl`, `krnl.cmd` on Windows, plain `krnl` in KRNL0's Terminal). The CLI is the source of truth: `krnl help`, `krnl help <group>`, `krnl help <group> <sub>`. This page is a map of what exists, so you know where to look. Every read takes `--json`. Refs are a full id, a unique id prefix (4+ characters) or an exact name.
 
 ## Words KRNL0 uses
 
@@ -120,6 +120,7 @@ krnl show calendar|todo|pomo|habits|analytics · show today|tomorrow|YYYY-MM-DD 
 
 ```
 krnl window list|show|hide <name> · krnl theme show · krnl settings show [--json]
+krnl app ai-tools                     # report Settings › AI tools; switching it is the person's choice
 krnl update status|check [--json]     # never run `update install` unless asked: it restarts the app and this terminal
 krnl tour list · tour start <id>       # guided tutorials
 ```

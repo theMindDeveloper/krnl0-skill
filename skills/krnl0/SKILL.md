@@ -2,7 +2,7 @@
 name: krnl0
 description: Plan days, weeks and projects in KRNL0, the infinite-canvas planner, through its krnl command line. Reads the person's plans, calendar, to-dos, habits, timer sessions, analytics and (with their consent) health and study-coach data, combines them with the project you are working in, and makes the changes in the open app. Use when the user mentions KRNL0 or krnl, or asks to plan their day or week around a project, turn a project into a to-do list or schedule, review their week, asks about their focus time, habits or study load, or wants their Fitbit connected to KRNL0 through Google Health.
 license: MIT
-compatibility: Needs the KRNL0 desktop app (0.21 or newer for analytics brief, health and coach) and an agent that can run shell commands. krnl reaches the app only from a terminal KRNL0 started (its Terminal window).
+compatibility: Needs the KRNL0 desktop app, 0.21 or newer, open, with Settings › AI tools on (the default), and an agent that can run shell commands. No Node install needed; KRNL0 ships its own krnl.
 metadata:
   homepage: https://krnl0.com
 ---
@@ -15,23 +15,33 @@ You drive KRNL0 only through `krnl`. This skill tells you how to connect, what t
 
 ## 1. Connect first
 
-Run this before anything else:
+KRNL0 puts a stable `krnl` in the person's home folder. It is not on PATH, so call it by its path:
+
+| Where you run | `krnl` is |
+|---|---|
+| macOS, Linux | `~/.krnl0/bin/krnl` |
+| Windows, bash (Git Bash) | `~/.krnl0/bin/krnl.cmd` |
+| Windows, PowerShell | `& "$env:USERPROFILE\.krnl0\bin\krnl.cmd"` |
+| Inside KRNL0's own Terminal window | `krnl` |
+
+Every `krnl …` in this skill means that path. Run this before anything else:
 
 ```bash
-krnl info --json
+~/.krnl0/bin/krnl info --json      # Windows: ~/.krnl0/bin/krnl.cmd info --json
 ```
 
 | What you see | What it means | What to do |
 |---|---|---|
-| A JSON snapshot of the board | Connected | Go on. Its `version` field is KRNL0's version (not `krnl version`, which can say 0.0.0). Below 0.21, `analytics brief`, `health` and `coach` are missing: suggest `krnl update check`. |
-| `krnl: command not found`, or `KRNL0_RPC_SOCKET or KRNL0_RPC_TOKEN not set` | You are not running inside KRNL0's Terminal | Stop and tell the person how to start you there ([references/connecting.md](references/connecting.md)). Do not look for another way in. |
-| `cannot connect to KRNL0 app` / `closed the connection` | KRNL0 was quit or restarted | Ask them to open KRNL0 and start you again from its Terminal. |
+| A JSON snapshot of the board | Connected | Go on. Its `version` field is KRNL0's version. Below 0.21, `analytics brief`, `health` and `coach` are missing: suggest updating KRNL0. |
+| `KRNL0 is not reachable. Open the KRNL0 app (Settings › AI tools must be on)` | KRNL0 is closed, or its AI tools switch is off | Ask the person to open KRNL0, and to turn on Settings › AI tools if they want you to use it. Don't turn it on yourself. |
+| No such file at `~/.krnl0/bin` | KRNL0 0.21+ has not run on this computer yet (or isn't installed) | Ask them to install or update KRNL0 from https://krnl0.com and open it once. |
+| `cannot connect to KRNL0 app` / `closed the connection` | KRNL0 quit or restarted mid-command | Ask them to open KRNL0, then try again. |
 
-`node scripts/check.mjs` (in this skill's folder) prints the same diagnosis in one line, and says whether KRNL0 is installed and running.
+`krnl whoami` says how you are connected (`via : AI tools connection (~/.krnl0)` and `auth : ✓` when it works). `node scripts/check.mjs` (in this skill's folder) prints the same diagnosis in one line. If the person keeps AI tools off, they can still use you from KRNL0's Terminal window: [references/connecting.md](references/connecting.md).
 
 ## 2. Rules
 
-1. **Only `krnl`.** Never open, copy, parse or write `board.json`, its backups, the time log or the health files, even read-only. KRNL0 keeps some data (Google Calendar events, health without consent) away from AI tools on purpose; `krnl` is where that is enforced.
+1. **Only `krnl`.** Never open, copy, parse or write `board.json`, its backups, the time log, the health files or `~/.krnl0/connection.json` (it holds a key; `krnl` reads it itself), even read-only. KRNL0 keeps some data (Google Calendar events, health without consent) away from AI tools on purpose; `krnl` is where that is enforced.
 2. **Read before you act; never invent ids.** List with `--json`, then use the ids it returned. A ref can be a full id, a unique id prefix of 4+ characters, or an exact name.
 3. **Ask before big changes.** For a plan of several items, show the plan as a short list (time, length, name) and wait for a yes. A single clear request ("add a to-do to call Sam") you just do.
 4. **Ask the CLI, don't guess.** `krnl help`, `krnl help <group>`, `krnl help <group> <sub>`. Every read takes `--json`.
