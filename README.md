@@ -9,6 +9,7 @@ Ask it things like:
 - "Spread the launch work over the next two weeks."
 - "How did my week go?"
 - "I slept badly. Should I do the hard part today?" (only with your OK to read health data)
+- "Connect my Fitbit to KRNL0." (it does the parts it can and walks you through the rest)
 
 Everything goes through KRNL0's own `krnl` command line, so your changes appear in the open window at once. The skill never edits or reads KRNL0's files directly.
 
@@ -97,6 +98,7 @@ skills/krnl0/
   references/workflows.md       plan a day, a to-do list, a project, a weekly review
   references/health-and-coach.md  consent and how to talk about health data
   references/connecting.md      getting the agent into KRNL0's Terminal
+  references/setup-google-health.md  connecting a Fitbit through Google Health
   scripts/check.mjs             one-line connection check
   agents/openai.yaml            Codex display info
 .claude-plugin/                 Claude Code plugin and marketplace manifests

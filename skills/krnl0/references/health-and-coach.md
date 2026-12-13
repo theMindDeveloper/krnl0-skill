@@ -31,6 +31,7 @@ Unless you are Claude Code, run every `krnl` command with `KRNL0_ASSISTANT=1` se
 | "Today / last night" | `krnl health day today` |
 | "What does load / drift / readiness mean" | `krnl health explain <word>` |
 | Is the watch connected, last sync | `krnl health status` |
+| "Connect my Fitbit" | [setup-google-health.md](setup-google-health.md) |
 | "What should I change" (coach) | `krnl coach brief --json`, `coach why <id>` |
 | Body beside focus, habits, events | `krnl analytics series --by day --sources focus,habits,events,health --csv` |
 

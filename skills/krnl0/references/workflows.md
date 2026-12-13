@@ -84,6 +84,10 @@ Read [health-and-coach.md](health-and-coach.md) first. In short:
 2. Answer in plain words with numbers and their n; no diagnosis.
 3. Turn it into a plan: move the heavy work to their best hours, shorten sessions, add a break. Offer the change, make it after a yes.
 
+## Set up Google Health (Fitbit)
+
+"Connect my Fitbit", "set up health". Follow [setup-google-health.md](setup-google-health.md): `krnl health setup --gcloud` makes the project and turns on the API when `gcloud` is signed in; the consent screen, scopes and key are browser steps you give one at a time (or click through with their OK, if you have a browser tool); then `krnl health setup --find` and `krnl health connect own`. They sign in and press Allow themselves; you never open the key file.
+
 ## Small requests
 
 Just do these, then confirm in one line:

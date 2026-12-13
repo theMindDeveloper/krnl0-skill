@@ -1,6 +1,6 @@
 ---
 name: krnl0
-description: Plan days, weeks and projects in KRNL0, the infinite-canvas planner, through its krnl command line. Reads the person's plans, calendar, to-dos, habits, timer sessions, analytics and (with their consent) health and study-coach data, combines them with the project you are working in, and makes the changes in the open app. Use when the user mentions KRNL0 or krnl, or asks to plan their day or week around a project, turn a project into a to-do list or schedule, review their week, or asks about their focus time, habits or study load.
+description: Plan days, weeks and projects in KRNL0, the infinite-canvas planner, through its krnl command line. Reads the person's plans, calendar, to-dos, habits, timer sessions, analytics and (with their consent) health and study-coach data, combines them with the project you are working in, and makes the changes in the open app. Use when the user mentions KRNL0 or krnl, or asks to plan their day or week around a project, turn a project into a to-do list or schedule, review their week, asks about their focus time, habits or study load, or wants their Fitbit connected to KRNL0 through Google Health.
 license: MIT
 compatibility: Needs the KRNL0 desktop app (0.21 or newer for analytics brief, health and coach) and an agent that can run shell commands. krnl reaches the app only from a terminal KRNL0 started (its Terminal window).
 metadata:
@@ -66,6 +66,7 @@ Read [references/workflows.md](references/workflows.md) for the step-by-step ver
 - **Plan this project over the next weeks:** milestones as dated plans, chained in order.
 - **Review my week:** `analytics brief`, `recap week`, missed plans, one suggestion.
 - **Health brief:** only with consent; turn it into a plan change.
+- **Set up Google Health (Fitbit):** do what `gcloud` can, walk them through the rest one step at a time; they sign in and allow. See [references/setup-google-health.md](references/setup-google-health.md).
 
 ## 5. Reading the project
 
