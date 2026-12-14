@@ -98,7 +98,7 @@ krnl health brief [--range N] [--json] · health days|sessions|tags|insights|nig
 krnl health day [today|yesterday|YYYY-MM-DD] · health session <id> · health now · health status
 krnl health explain [load|baseline|drift|readiness|...]
 krnl coach brief [--json] · coach [now] · coach list · coach why <id> · coach explain [topic]
-krnl health setup [--gcloud | --find | --client <file>] · health connect own   # connecting: see setup-google-health.md
+krnl health setup [--find | --client <file> | --prompt] · health setup ai <step> [--agent N] [--note T] · health connect own   # connecting: see setup-google-health.md
 ```
 
 ## Boards, canvases and free content

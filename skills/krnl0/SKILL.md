@@ -76,7 +76,7 @@ Read [references/workflows.md](references/workflows.md) for the step-by-step ver
 - **Plan this project over the next weeks:** milestones as dated plans, chained in order.
 - **Review my week:** `analytics brief`, `recap week`, missed plans, one suggestion.
 - **Health brief:** only with consent; turn it into a plan change.
-- **Set up Google Health (Fitbit):** do what `gcloud` can, walk them through the rest one step at a time; they sign in and allow. See [references/setup-google-health.md](references/setup-google-health.md).
+- **Set up Google Health (Fitbit):** Google's Personal mode (no domain, no publishing), one step at a time or clicked through with their OK; report each step with `krnl health setup ai <step>` so KRNL0 shows your progress; they sign in, type codes and allow. See [references/setup-google-health.md](references/setup-google-health.md).
 
 ## 5. Reading the project
 

@@ -86,7 +86,7 @@ Read [health-and-coach.md](health-and-coach.md) first. In short:
 
 ## Set up Google Health (Fitbit)
 
-"Connect my Fitbit", "set up health". Follow [setup-google-health.md](setup-google-health.md): `krnl health setup --gcloud` makes the project and turns on the API when `gcloud` is signed in; the consent screen, scopes and key are browser steps you give one at a time (or click through with their OK, if you have a browser tool); then `krnl health setup --find` and `krnl health connect own`. They sign in and press Allow themselves; you never open the key file.
+"Connect my Fitbit", "set up health". Follow [setup-google-health.md](setup-google-health.md): Google's Personal mode makes the key with no domain or publishing. 2-Step Verification, the Personal mode page and the API are browser steps you give one at a time (or click through with their OK, if you have a browser or screen tool); report each with `krnl health setup ai <step>`; then `krnl health setup --find` and `krnl health connect own`. They sign in, type codes and press Allow themselves; you never open the key file.
 
 ## Small requests
 
