@@ -68,6 +68,10 @@ Every `krnl …` in this skill means that path. Run this before anything else:
 
 Full command map: [references/commands.md](references/commands.md).
 
+### What to make of what
+
+Read [references/canvas.md](references/canvas.md) before you add more than one thing: it says which is a task, an event, an all-day event or a habit, and how to draw a plan. In short: they can finish it and it is missed if they don't: a task, with its last day as the deadline. It comes anyway: an event, all day when it has no clock time (holidays, an exam period). Never put a made-up time or a date range into a name, and never leave KRNL0 for another calendar.
+
 ## 4. Workflows
 
 Read [references/workflows.md](references/workflows.md) for the step-by-step versions:

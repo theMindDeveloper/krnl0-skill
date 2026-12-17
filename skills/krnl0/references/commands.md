@@ -46,7 +46,9 @@ krnl cal show [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--json]   # plans, events, 
 krnl cal search <words> [--json] · cal view <day|week|month|year> [--date D]
 krnl cal direction [columns|rows]     # 0.22+: days side by side, or under each other
 krnl cal layers [sleep|stages|week-stages|habits|... on|off]   # what the Calendar shows; sleep 0.22+
-krnl routine add "<name>" (--days mon,wed | --on YYYY-MM-DD) --at HH:MM --for <min>
+krnl event add "<name>" (--days mon,wed | --on YYYY-MM-DD) --at HH:MM --for <min>   # event = routine
+krnl event add "<name>" --on <first day> [--to <last day>]   # 0.22.1+: all day, no --at: a holiday, an exam period
+krnl event dates <ref> --on <first day> [--to <last day>]    # 0.22.1+: make one all day, or change its days
 krnl routine list [--json] · routine skip|unskip|move|end|restart|remind|delete <ref> ...
 krnl cal link google                  # connect Google Calendar: opens Google's sign-in; the person signs in and clicks Allow (no setup needed)
 krnl cal link ics <address> [--name "Work"] · cal links [--json]
@@ -142,7 +144,8 @@ krnl show calendar|todo|pomo|habits|analytics · show today|tomorrow|YYYY-MM-DD 
 ```
 krnl window list|show|hide <name> · krnl theme show · krnl settings show [--json]
 krnl app ai-tools                     # report Settings › AI tools; switching it is the person's choice
-krnl update status|check [--json]     # never run `update install` unless asked: it restarts the app and this terminal
+krnl update status|check [--json]     # `krnl update skill` gets the newest of this skill (0.22.1+)
+                                      # never run `update install` unless asked: it restarts the app and this terminal
 krnl tour list · tour start <id>       # guided tutorials
 ```
 
