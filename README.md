@@ -54,6 +54,10 @@ $skill-installer install the skill at skills/krnl0 from theMindDeveloper/krnl0-s
 
 Restart Codex afterwards so it picks the skill up.
 
+### From KRNL0 itself
+
+KRNL0 0.22.1 and newer: **Settings › Updates › KRNL0 skill** installs and updates it with one button.
+
 ### By hand
 
 Copy the `skills/krnl0` folder into your agent's skills folder:
