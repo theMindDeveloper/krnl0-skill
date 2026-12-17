@@ -60,6 +60,10 @@ Each workflow is: read → propose → (yes) → change → confirm. Keep the pr
 4. Create with `todo add` + `task schedule` (placed blocks) or `todo when <ref> <day>` (a day, no time). For a strict order use `krnl task chain <first> <second> ...`.
 5. Confirm, and offer to plan the next week when it comes.
 
+## Lay it out on the canvas (0.22+)
+
+"Set up my semester", "put this project on the board", "group these", "clean up my canvas". Follow [canvas.md](canvas.md): look with `krnl arrange show`, hand everything over in one `krnl arrange plan`, then `krnl arrange check` and look at `krnl arrange picture`.
+
 ## Review my week
 
 "How did my week go?", "what did I get done?", "weekly review".
@@ -86,7 +90,7 @@ Read [health-and-coach.md](health-and-coach.md) first. In short:
 
 ## Set up Google Health (Fitbit)
 
-"Connect my Fitbit", "set up health". Follow [setup-google-health.md](setup-google-health.md): `krnl health setup --gcloud` makes the project and turns on the API when `gcloud` is signed in; the consent screen, scopes and key are browser steps you give one at a time (or click through with their OK, if you have a browser tool); then `krnl health setup --find` and `krnl health connect own`. They sign in and press Allow themselves; you never open the key file.
+"Connect my Fitbit", "set up health". Follow [setup-google-health.md](setup-google-health.md): Google's Personal mode makes the key with no domain or publishing. 2-Step Verification, the Personal mode page and the API are browser steps you give one at a time (or click through with their OK, if you have a browser or screen tool); report each with `krnl health setup ai <step>`; then `krnl health setup --find` and `krnl health connect own`. They sign in, type codes and press Allow themselves; you never open the key file.
 
 ## Small requests
 
@@ -100,5 +104,6 @@ Just do these, then confirm in one line:
 | "Start a 25 minute session on the report" | `krnl pomo config --mode pomodoro --session 25`, then `krnl task pomo <report-ref>` |
 | "Mark the login fix done" | `krnl task list --json` → `krnl task toggle <ref>` |
 | "I have class Mon and Wed 10–11:30" | `krnl routine add "Class" --days mon,wed --at 10:00 --for 90` |
+| "Add chapter 5 to statistics" (0.22+) | `krnl arrange show`, then `krnl task add "Read chapter 5" --frame "Statistics"` |
 | "Where is that plan?" | `krnl show "<plan name>"` |
 | "Connect my Google Calendar" | `krnl cal link google`: Google's sign-in opens and the person signs in and clicks Allow themselves. Its events then show in KRNL0 but are never passed to you. |

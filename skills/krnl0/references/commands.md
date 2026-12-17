@@ -27,7 +27,7 @@ krnl todo add "<text>" [--tag <label>]                 # prints (task: <prefix>�
 krnl todo when <ref> <YYYY-MM-DD|today|tomorrow|mon..sun|off> [HH:MM]
 krnl todo deadline <ref> <YYYY-MM-DD|today|tomorrow|mon..sun|off>
 krnl todo check <ref> · todo drop <ref> · todo undrop <ref>
-krnl todo tag <ref> <tag|auto> · todo tags [list|add "<label>" [--keywords a,b]] [--json]
+krnl todo tag <ref> <tag|auto> · todo tags [list|add "<label>" [--keywords a,b]|color <tag> <colour|auto>] [--json]
 
 krnl task list [--json]
 krnl task schedule <ref> --at <YYYY-MM-DDTHH:MM> [--duration <min>]   # put it on the Calendar
@@ -44,6 +44,8 @@ krnl task subtask <parent> "<text>" · task archive <ref> · task delete <ref>
 ```
 krnl cal show [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--json]   # plans, events, habits with a time
 krnl cal search <words> [--json] · cal view <day|week|month|year> [--date D]
+krnl cal direction [columns|rows]     # 0.22+: days side by side, or under each other
+krnl cal layers [sleep|stages|week-stages|habits|... on|off]   # what the Calendar shows; sleep 0.22+
 krnl routine add "<name>" (--days mon,wed | --on YYYY-MM-DD) --at HH:MM --for <min>
 krnl routine list [--json] · routine skip|unskip|move|end|restart|remind|delete <ref> ...
 krnl cal link google                  # connect Google Calendar: opens Google's sign-in; the person signs in and clicks Allow (no setup needed)
@@ -59,6 +61,7 @@ krnl habit list [--json] · habit show <ref> [--json] · habit streak <ref>
 krnl habit add "<name>" · habit done <ref> [--date D] · habit undo <ref> [--date D]
 krnl habit schedule <ref> --daily|--weekdays|--weekly --days 1,3,5 [--at HH:MM] [--duration N]   # --days: ISO 1=Mon..7=Sun
 krnl habit target <ref> <1-6|off>       # N times a week, any days
+krnl habit icon <ref> <icon> · habit icons [words]   # icons: 0.22+, find one by what it is for ("teeth")
 krnl habit amount <ref> <n|off> [unit]  # e.g. 8 glasses a day
 krnl habit rest <ref> [--on D] [--to D] # away/sick: never breaks a streak
 krnl habit archive <ref>                # prefer over remove; keeps history
@@ -98,7 +101,21 @@ krnl health brief [--range N] [--json] · health days|sessions|tags|insights|nig
 krnl health day [today|yesterday|YYYY-MM-DD] · health session <id> · health now · health status
 krnl health explain [load|baseline|drift|readiness|...]
 krnl coach brief [--json] · coach [now] · coach list · coach why <id> · coach explain [topic]
-krnl health setup [--gcloud | --find | --client <file>] · health connect own   # connecting: see setup-google-health.md
+krnl health setup [--find | --client <file> | --prompt] · health setup ai <step> [--agent N] [--note T] · health connect own   # connecting: see setup-google-health.md
+```
+
+## The canvas: cards, frames, steps (0.22+)
+
+See [canvas.md](canvas.md) before using these.
+
+```
+krnl arrange show [--positions] [--json]       # the board in words; --positions adds x, y, width, height
+krnl arrange picture [--frame <frame>]         # draws the board as an image and prints where it is: open it
+krnl arrange plan '<json>' | --file <path> | - [--dry]    # topics, steps, events, habits in one go
+krnl arrange put <ref>... --frame <frame> | --out         # existing cards into a frame, or out of theirs
+krnl arrange tidy [<frame>...] [--all] [--topics] [--dry] # lays out again; moves cards, so ask first
+krnl arrange check                             # layout problems, each with its fix (exit 1 = found some)
+krnl task add "<text>" --frame "<frame>"       # one more task in a frame that exists
 ```
 
 ## Boards, canvases and free content
@@ -107,7 +124,9 @@ krnl health setup [--gcloud | --find | --client <file>] · health connect own   
 krnl board list|new|switch|rename [--json]
 krnl canvas list|add|switch|rename [--json]
 krnl text add [--text "..."] [--near <ref>] [--sticky] · text set <id> --text "..."
-krnl frame add [--label "..."] [--near <ref>] [--tint cyan|spine|rust|plum|neutral] · frame fit <ref>
+krnl frame add [--label "..."] [--near <ref>] · frame fit <ref>
+krnl frame tint <ref> <colour|neutral>         # spine, cyan, rust, plum; 0.22+ also acid, moss, teal, lilac, rose, amber
+krnl text format <id> [--words "..."] [--bold on|off] [--color <id>|none] [--size N] ...   # 0.22+
 krnl image add <absolute-path> [--near <ref>]
 ```
 

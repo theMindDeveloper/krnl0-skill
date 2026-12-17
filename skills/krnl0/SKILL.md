@@ -1,6 +1,6 @@
 ---
 name: krnl0
-description: Plan days, weeks and projects in KRNL0, the infinite-canvas planner, through its krnl command line. Reads the person's plans, calendar, to-dos, habits, timer sessions, analytics and (with their consent) health and study-coach data, combines them with the project you are working in, and makes the changes in the open app. Use when the user mentions KRNL0 or krnl, or asks to plan their day or week around a project, turn a project into a to-do list or schedule, review their week, asks about their focus time, habits or study load, or wants their Fitbit connected to KRNL0 through Google Health.
+description: Plan days, weeks and projects in KRNL0, the infinite-canvas planner, through its krnl command line. Reads the person's plans, calendar, to-dos, habits, timer sessions, analytics and (with their consent) health and study-coach data, combines them with the project you are working in, and makes the changes in the open app. Use when the user mentions KRNL0 or krnl, or asks to plan their day or week around a project, turn a project into a to-do list or schedule, lay out a semester, exam phase or project on the canvas, tidy up the canvas, review their week, asks about their focus time, habits or study load, or wants their Fitbit connected to KRNL0 through Google Health.
 license: MIT
 compatibility: Needs the KRNL0 desktop app, 0.21 or newer, open, with Settings › AI tools on (the default), and an agent that can run shell commands. No Node install needed; KRNL0 ships its own krnl.
 metadata:
@@ -32,7 +32,7 @@ Every `krnl …` in this skill means that path. Run this before anything else:
 
 | What you see | What it means | What to do |
 |---|---|---|
-| A JSON snapshot of the board | Connected | Go on. Its `version` field is KRNL0's version. Below 0.21, `analytics brief`, `health` and `coach` are missing: suggest updating KRNL0. |
+| A JSON snapshot of the board | Connected | Go on. Its `version` field is KRNL0's version. Below 0.21, `analytics brief`, `health` and `coach` are missing; below 0.22, `arrange` is missing: suggest updating KRNL0. |
 | `KRNL0 is not reachable. Open the KRNL0 app (Settings › AI tools must be on)` | KRNL0 is closed, or its AI tools switch is off | Ask the person to open KRNL0, and to turn on Settings › AI tools if they want you to use it. Don't turn it on yourself. |
 | No such file at `~/.krnl0/bin` | KRNL0 0.21+ has not run on this computer yet (or isn't installed) | Ask them to install or update KRNL0 from https://krnl0.com and open it once. |
 | `cannot connect to KRNL0 app` / `closed the connection` | KRNL0 quit or restarted mid-command | Ask them to open KRNL0, then try again. |
@@ -41,7 +41,7 @@ Every `krnl …` in this skill means that path. Run this before anything else:
 
 ## 2. Rules
 
-1. **Only `krnl`.** Never open, copy, parse or write `board.json`, its backups, the time log, the health files or `~/.krnl0/connection.json` (it holds a key; `krnl` reads it itself), even read-only. KRNL0 keeps some data (Google Calendar events, health without consent) away from AI tools on purpose; `krnl` is where that is enforced.
+1. **Only `krnl`.** Never open, copy, parse or write `board.json`, its backups, the time log, the health files or `~/.krnl0/connection.json` (it holds a key; `krnl` reads it itself), even read-only. KRNL0 keeps some data (Google Calendar events, health without consent) away from AI tools on purpose; `krnl` is where that is enforced. The one file you may open is the image `krnl arrange picture` names.
 2. **Read before you act; never invent ids.** List with `--json`, then use the ids it returned. A ref can be a full id, a unique id prefix of 4+ characters, or an exact name.
 3. **Ask before big changes.** For a plan of several items, show the plan as a short list (time, length, name) and wait for a yes. A single clear request ("add a to-do to call Sam") you just do.
 4. **Ask the CLI, don't guess.** `krnl help`, `krnl help <group>`, `krnl help <group> <sub>`. Every read takes `--json`.
@@ -62,6 +62,7 @@ Every `krnl …` in this skill means that path. Run this before anything else:
 | how did my week go, focus time | `analytics`, `recap`, `time` | `krnl analytics brief --json` |
 | heart rate, sleep, "too tired to study" | `health` | `krnl health brief --json` |
 | study coach, "what should I change" | `coach` | `krnl coach brief --json` |
+| "set up my semester", "put this project on the board", "clean up my canvas" | `arrange` (0.22+) | `krnl arrange show` |
 | boards, canvases, notes, frames | `board`, `canvas`, `text`, `frame` | `krnl board list --json` |
 | "show me where" | `show` | `krnl show "<plan name>"` |
 
@@ -74,9 +75,10 @@ Read [references/workflows.md](references/workflows.md) for the step-by-step ver
 - **Plan my day around this project:** read the day (calendar, open to-dos, habits with a time), read the project, propose time blocks in the free gaps, then create them.
 - **Make a to-do list for this project:** turn the project's real open work into to-dos, tagged, with lengths and deadlines.
 - **Plan this project over the next weeks:** milestones as dated plans, chained in order.
+- **Lay things out on the canvas (0.22+):** topics as frames, steps in order, events, habits. You say what things mean, KRNL0 places them; then look at the picture. See [references/canvas.md](references/canvas.md).
 - **Review my week:** `analytics brief`, `recap week`, missed plans, one suggestion.
 - **Health brief:** only with consent; turn it into a plan change.
-- **Set up Google Health (Fitbit):** do what `gcloud` can, walk them through the rest one step at a time; they sign in and allow. See [references/setup-google-health.md](references/setup-google-health.md).
+- **Set up Google Health (Fitbit):** Google's Personal mode (no domain, no publishing), one step at a time or clicked through with their OK; report each step with `krnl health setup ai <step>` so KRNL0 shows your progress; they sign in, type codes and allow. See [references/setup-google-health.md](references/setup-google-health.md).
 
 ## 5. Reading the project
 
