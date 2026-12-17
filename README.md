@@ -7,6 +7,8 @@ Ask it things like:
 - "Plan my day around this project."
 - "Make me a to-do list for this project."
 - "Spread the launch work over the next two weeks."
+- "Set up my semester: four modules, two exams, gym three times a week." (KRNL0 0.22)
+- "My canvas is a mess. Tidy it up." (KRNL0 0.22)
 - "How did my week go?"
 - "I slept badly. Should I do the hard part today?" (only with your OK to read health data)
 - "Connect my Fitbit to KRNL0." (it does the parts it can and walks you through the rest)
@@ -15,7 +17,7 @@ Everything goes through KRNL0's own `krnl` command line, so your changes appear 
 
 ## What you need
 
-- **KRNL0** 0.21 or newer, for Windows, macOS and Linux, from [krnl0.com](https://krnl0.com). Older versions work for plans, to-dos, calendar and habits; weekly analytics, health and the study coach need 0.21.
+- **KRNL0** 0.21 or newer, for Windows, macOS and Linux, from [krnl0.com](https://krnl0.com). Older versions work for plans, to-dos, calendar and habits; weekly analytics, health and the study coach need 0.21; laying things out on the canvas needs 0.22.
 - **An AI agent that runs shell commands** and reads [Agent Skills](https://agentskills.io): Claude Code, Codex, Gemini CLI or similar.
 - **Settings › AI tools on** in KRNL0. It is on by default. No Node install is needed: KRNL0 brings its own `krnl`.
 
@@ -100,6 +102,7 @@ skills/krnl0/
   SKILL.md                      how to connect, the rules, what KRNL0 has
   references/commands.md        the krnl command map
   references/workflows.md       plan a day, a to-do list, a project, a weekly review
+  references/canvas.md          topics, steps, events and habits on the canvas
   references/health-and-coach.md  consent and how to talk about health data
   references/connecting.md      how the agent connects, and the Terminal fallback
   references/setup-google-health.md  connecting a Fitbit through Google Health
