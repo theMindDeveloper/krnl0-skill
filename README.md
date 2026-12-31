@@ -9,6 +9,7 @@ Ask it things like:
 - "Spread the launch work over the next two weeks."
 - "Set up my semester: four modules, two exams, gym three times a week." (KRNL0 0.22)
 - "My canvas is a mess. Tidy it up." (KRNL0 0.22)
+- "/krnl0 timeline": every category as a dated row, cards above each other from the same time, urgent ones red. (KRNL0 0.22.1)
 - "How did my week go?"
 - "I slept badly. Should I do the hard part today?" (only with your OK to read health data)
 - "Connect my Fitbit to KRNL0." (it does the parts it can and walks you through the rest)
