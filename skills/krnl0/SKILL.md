@@ -1,6 +1,6 @@
 ---
 name: krnl0
-description: Plan days, weeks and projects in KRNL0, the infinite-canvas planner, through its krnl command line. Reads the person's plans, calendar, to-dos, habits, timer sessions, analytics and (with their consent) health and study-coach data, combines them with the project you are working in, and makes the changes in the open app. Use when the user mentions KRNL0 or krnl, or asks to plan their day or week around a project, turn a project into a to-do list or schedule, lay out a semester, exam phase or project on the canvas, tidy up the canvas, review their week, asks about their focus time, habits or study load, or wants their Fitbit connected to KRNL0 through Google Health.
+description: Plan days, weeks and projects in KRNL0, the infinite-canvas planner, through its krnl command line. Reads the person's plans, calendar, to-dos, habits, timer sessions, analytics and (with their consent) health and study-coach data, combines them with the project you are working in, and makes the changes in the open app. Use when the user mentions KRNL0 or krnl, or asks to plan their day or week around a project, turn a project into a to-do list or schedule, lay out a semester, exam phase or project on the canvas, tidy up the canvas, order it by date as a timeline (`/krnl0 timeline`), review their week, asks about their focus time, habits or study load, or wants their Fitbit connected to KRNL0 through Google Health.
 license: MIT
 compatibility: Needs the KRNL0 desktop app, 0.21 or newer, open, with Settings › AI tools on (the default), and an agent that can run shell commands. No Node install needed; KRNL0 ships its own krnl.
 metadata:
@@ -63,6 +63,7 @@ Every `krnl …` in this skill means that path. Run this before anything else:
 | heart rate, sleep, "too tired to study" | `health` | `krnl health brief --json` |
 | study coach, "what should I change" | `coach` | `krnl coach brief --json` |
 | "set up my semester", "put this project on the board", "clean up my canvas" | `arrange` (0.22+) | `krnl arrange show` |
+| `timeline`, "order my canvas by date" (0.22.1+) | `arrange` + `scripts/timeline.mjs` | [references/timeline.md](references/timeline.md) |
 | boards, canvases, notes, frames | `board`, `canvas`, `text`, `frame` | `krnl board list --json` |
 | "show me where" | `show` | `krnl show "<plan name>"` |
 
@@ -80,6 +81,7 @@ Read [references/workflows.md](references/workflows.md) for the step-by-step ver
 - **Make a to-do list for this project:** turn the project's real open work into to-dos, tagged, with lengths and deadlines.
 - **Plan this project over the next weeks:** milestones as dated plans, chained in order.
 - **Lay things out on the canvas (0.22+):** topics as frames, steps in order, events, habits. You say what things mean, KRNL0 places them; then look at the picture. See [references/canvas.md](references/canvas.md).
+- **Timeline (`/krnl0 timeline`):** frames per category on one date axis, urgent ones red, wires left to right, a sticky note where needed. Do it straight away. See [references/timeline.md](references/timeline.md).
 - **Review my week:** `analytics brief`, `recap week`, missed plans, one suggestion.
 - **Health brief:** only with consent; turn it into a plan change.
 - **Set up Google Health (Fitbit):** Google's Personal mode (no domain, no publishing), one step at a time or clicked through with their OK; report each step with `krnl health setup ai <step>` so KRNL0 shows your progress; they sign in, type codes and allow. See [references/setup-google-health.md](references/setup-google-health.md).

@@ -128,6 +128,10 @@ krnl arrange tidy "Statistics"      # only one frame
 
 `--topics` also makes a frame for each kind of task with two or more loose cards; offer it, don't assume it. Afterwards look at the picture: a card can have ended up under the wrong topic.
 
+## By date
+
+When they want the board ordered in time, with cards above each other from the same days, use [timeline.md](timeline.md) instead of a tidy.
+
 ## Don't
 
 - No frame for a single card, and no frames for errands that have nothing in common.
