@@ -4,7 +4,7 @@ Use this when the person says `timeline`, or asks to order their canvas by date:
 
 The result: one frame per category, stacked with the most urgent first, and **one date axis for all of them**, with a header per column. Cards above each other are from the same time. Wires run left to right.
 
-**Just do it.** The request is the yes, and the script makes a backup first. Don't ask them to describe the layout.
+**Just do it.** The request is the yes. Don't ask them to describe the layout. The script makes a backup first; to take a run back, `krnl backup list`, then `krnl backup restore <id>` (tell the person this).
 
 ## 1. Read
 

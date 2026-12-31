@@ -9,7 +9,7 @@
 //   "frames": [ { "title": "Statistics", "color": "rose", "note": "Exam on 12 Feb",
 //                 "move": ["<exact card name>"], "dates": { "<exact card name>": "YYYY-MM-DD" },
 //                 "spare": 0 } ],   // empty rows to keep, e.g. for cards hidden from AI tools
-//   "y": 1500   // optional: top of the timeline, below the windows
+//   "x": 0, "y": 0   // optional: top left corner; by default below the windows
 // }
 // Frames are stacked in the order given; frames with cards that are not listed
 // follow, empty ones go to the bottom. A backup is made first.
@@ -40,18 +40,35 @@ const cardsOf = (f) => [...f.steps.flat(), ...f.cards];
 
 // ---------------------------------------------------------------- frames ----
 if (!dry) krnl('backup', 'now');
-const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : { texts: [], notes: {} };
+const saved = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
 let board = read();
+// What this script drew, per board, so the next run replaces it.
+const state = saved[board.board.id] ?? (saved.texts ? { texts: saved.texts, notes: saved.notes } : { texts: [], notes: {} });
 
 // Headers from the last run are drawn again.
 if (!dry) for (const id of state.texts) tryKrnl('node', 'remove', id, '--force');
 state.texts = [];
 
+// A dry run moves nothing: it only pretends the cards are where the spec puts them.
+if (dry) {
+  for (const want of spec.frames) {
+    let frame = board.frames.find((f) => f.label === want.title);
+    if (!frame) board.frames.push(frame = { id: null, label: want.title, steps: [], cards: [], things: [] });
+    for (const name of want.move ?? []) {
+      if (cardsOf(frame).some((c) => c.text === name)) continue;
+      for (const list of [board.loose.cards, ...board.frames.flatMap((f) => [f.cards, ...f.steps])]) {
+        const i = list.findIndex((c) => c.text === name);
+        if (i >= 0) { frame.cards.push(...list.splice(i, 1)); break; }
+      }
+    }
+  }
+}
+
 if (!dry) {
   for (const want of spec.frames) {
     let frame = board.frames.find((f) => f.label === want.title);
     if (!frame) {
-      tryKrnl('frame', 'add', '--label', want.title, '--at', '-1239,9000', '--w', '600', '--h', '200');
+      tryKrnl('frame', 'add', '--label', want.title, '--at', `0,${20000 + board.frames.length * 300}`, '--w', '600', '--h', '200');
       board = read();
       frame = board.frames.find((f) => f.label === want.title);
     }
@@ -132,7 +149,10 @@ const STEP = 260, ROW = 160, NOTE = 300, PAD = 24, HEAD = 56;
 const startX = [];
 let x = 0;
 width.forEach((w, i) => { startX[i] = x; if (w) x += w * STEP; });
-const left = -1239, top = spec.y ?? 1500;
+// Below every window, starting a little right of the leftmost one.
+const windows = board.positions.windows;
+const left = spec.x ?? Math.round(Math.min(...windows.map((w) => w.x)) + 161);
+const top = spec.y ?? Math.round(Math.max(...windows.map((w) => w.y + w.h)) + 100);
 const frameW = PAD * 2 + NOTE + x;
 
 const moves = [];
@@ -209,7 +229,8 @@ for (const p of plans) {
   const [id] = added(['text', 'add', '--sticky', '--text', p.want.note, '--at', `${left + PAD},${p.y + HEAD}`]);
   if (id) { state.notes[p.frame.label] = id; tryKrnl('text', 'resize', id, '--w', '260', '--h', '128'); }
 }
-writeFileSync(STATE, JSON.stringify(state, null, 2));
+writeFileSync(STATE, JSON.stringify({ [board.board.id]: state, ...Object.fromEntries(Object.entries(saved).filter(([k]) => k !== board.board.id && k !== 'texts' && k !== 'notes')) }, null, 2));
 
 console.log(`Placed ${moves.length} things in ${plans.length} frames, ${headers.length} date columns.`);
+console.log('To take it back: krnl backup list, then krnl backup restore <id of the copy made just now>.');
 console.log(tryKrnl('arrange', 'check').trim());
